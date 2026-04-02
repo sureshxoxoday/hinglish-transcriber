@@ -1,0 +1,7 @@
+server/.venv/
+__pycache__/
+*.pyc
+*.pyo
+server/*.egg-info
+.DS_Store
+node_modules/
