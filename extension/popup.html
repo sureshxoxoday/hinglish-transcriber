@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Baat Karo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-block">
+      <div class="logo-icon">🎙</div>
+      <div>
+        <div class="logo-text">Baat Karo</div>
+        <div class="logo-sub">Hinglish Transcriber</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Idle</span>
+      </div>
+      <button class="btn-icon" id="btnSettings" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- SETTINGS PANEL -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-inner">
+      <div>
+        <div class="field-label">Server URL</div>
+        <input class="api-input" id="serverUrl" type="text" value="http://localhost:8765" placeholder="http://localhost:8765">
+      </div>
+      <div class="settings-row">
+        <div style="flex:1">
+          <div class="field-label">Chunk size</div>
+          <select class="api-input" id="chunkSize">
+            <option value="3">3 seconds (faster)</option>
+            <option value="5" selected>5 seconds (balanced)</option>
+            <option value="8">8 seconds (accurate)</option>
+            <option value="10">10 seconds (best)</option>
+          </select>
+        </div>
+      </div>
+      <div class="server-status" id="serverStatus">
+        <span id="serverStatusText">Checking server…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <button class="btn-record" id="btnRecord">
+      <span id="btnIcon">▶</span>
+      <span id="btnLabel">Start Transcribing</span>
+    </button>
+  </div>
+
+  <!-- TRANSCRIPT -->
+  <div class="transcript-wrap" id="transcriptWrap">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🇮🇳</div>
+      <div class="empty-text">Open a Teams or Meet tab,<br>then click Start Transcribing.</div>
+      <div class="empty-hint">Runs 100% on your machine</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="word-count" id="wordCount">0 words</div>
+    <div class="footer-actions">
+      <button class="btn-copy" id="btnCopy">Copy all</button>
+      <button class="btn-clear" id="btnClear">Clear</button>
+    </div>
+  </footer>
+
+  <!-- ERROR TOAST (hidden by default) -->
+  <div class="error-toast" id="errorToast" style="display:none"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
